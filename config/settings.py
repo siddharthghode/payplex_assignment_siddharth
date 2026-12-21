@@ -10,22 +10,36 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
+# Application configuration from environment variables
+APP_NAME = os.environ.get('APP_NAME', 'DevOps Assignment')
+APP_ENV = os.environ.get('APP_ENV', 'local')
+APP_VERSION = os.environ.get('APP_VERSION', '1.0.0')
+
+
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-63zlb1l^-on-!3sa=(v_771hnae&$$6artk5n#2-z^1iazx4(h'
+SECRET_KEY = os.environ.get(
+    'DJANGO_SECRET_KEY',
+    'local-dev-only-insecure-key-change-in-production',
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DEBUG', 'False').lower() in ('1', 'true', 'yes')
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
+    if host.strip()
+]
 
 
 # Application definition
