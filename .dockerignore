@@ -1,0 +1,31 @@
+# Git & CI
+.git
+.gitignore
+.github
+
+# Python & virtual environments
+venv
+.venv
+env
+__pycache__
+*.py[cod]
+*$py.class
+
+# Local database & environment files
+db.sqlite3
+db.sqlite3-journal
+.env
+.env.*
+*.pem
+*.key
+
+# Kubernetes & documentation
+k8s
+docs
+README.md
+
+# IDE & OS
+.vscode
+.idea
+.DS_Store
+Thumbs.db
