@@ -68,7 +68,6 @@ kubectl apply -f k8s/
 kubectl port-forward svc/django-devops-service 8000:80
 ```
 
-*(If using Minikube, replace `kind load` with `minikube image load django-devops-app:latest`.)*
 
 Open `http://127.0.0.1:8000/` and `http://127.0.0.1:8000/health`.
 
