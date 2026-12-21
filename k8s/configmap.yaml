@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: django-devops-config
+data:
+  APP_NAME: "DevOpsAssignment_siddharth"
+  APP_ENV: "kubernetes"
+  ALLOWED_HOSTS: "*"
